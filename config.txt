@@ -1,0 +1,11 @@
+[DEFAULT]
+start_url=https://lalafo.kg/bishkek/elektronika
+#https://lalafo.kg/bishkek/elektronika?page=8
+max_ads=78
+delay_min=6
+delay_max=13
+db_name=lalafo_ads.db
+log_level=INFO
+max_iterations=29
+# DEBUG, INFO, WARNING, ERROR, CRITICAL
+

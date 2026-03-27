@@ -1,0 +1,81 @@
+# Цель 
+скрапить объявления со стартовой страницы и сохранить информацию о некоторых параметрах объявления в БД
+# Архитектура
+В папке Lalafo необходимо создать новый проект на python. Виртуальную среду нужно поместить в папку "v.env"
+Код необходимо структурировать по модулям с использованием ООП: отдельные классы для работы с базой, парсингом, браузером и т.д., каждый в своём файле.
+Файлы проекта:
+main.py
+scraper.py
+html_parser.py 
+db.py
+README.md 
+requirements.txt
+config.txt
+# Часть 1: получение списка объявлений
+Нужно запустить браузер через Selenium и, если нужно, дать возможность мануально пройти проверку CloudFare.
+Нужно скрапить объявления со стартовой страницы https://lalafo.kg/bishkek/elektronika (это должен быть параметр в конфигурационном файле).
+На стартовой странице нужно получить список объявлений (список url и признака pro)
+# Часть 2: работа с каждым объявлением (цикл по объявлениям)
+Пройти по каждому объявлению из списка:
+- Если это объявление PRO, то пропускать его.
+- Если объявление с таким url уже есть в нашей БД, то пропустить его.
+- Открыть url 
+- Скрапить все необходимые атрибуты из объявления и записать объявление в БД
+- для получения телефона необходимо нажать на кнопку с классом "show-button" и затем прочитать телефон
+- Перед обращением к следующему объявлению нужно сделать рандомную задержку в интервале 10-15 сек.
+- если достигнуто предельное количество объявлений (это должен быть параметр в конфигурационном файле, по умолчанию 10), то прервать цикл
+# Структура БД
+Объявления хранятся в локальной БД sqlite в таблице ad.
+Атрибуты каждого объявления: 
+ - имя продавца (username: text)	:: DONE
+ - url продавца (user_url: text)
+ - признак PRO продавца (pro: bool)
+ - название объявления (title: text) 	:: DONE
+ - категория (category: text)
+ - телефон(ы) (phones: text) 		:: DONE
+ - цена (price: float/number)		:: DONE
+ - валюта (currency: string(3))		:: DONE
+ - описание (description: text)
+ - город (city: text)
+ - url: text 				:: DONE
+ - lalafo_id: text			:: DONE
+# Структура HTML
+## Классы на странице списка объявлений
+- список классов выше контейнера: 
+	RootLayout_pageContainer__5C45t 
+	RootLayout_page__7duUv 
+	ListingDesktop_listingDesktopContainer__JqVWx
+	container
+	ListingDesktop_listingDesktopContentContainer__JmV7d
+	ListingAdsFeed_listingAdsFeedContainer__m_Lzx
+	ListingAdsFeedDesktop_listingAdsFeedDesktopContainer__Zh1fb
+	ReactVirtualized__Grid__innerScrollContainer
+
+- Класс ReactVirtualized__Grid__innerScrollContainer отвечает за контейнер с объявлениями, 
+- Класс LFAdTileHorizontal LFAdTileHorizontal_adTileHorizontal__aGHpj отвечает за объявление
+- Класс LFAdTileHorizontalImage_adTileHorizontalLink__eqEzn отвечает за ссылку на объявление (наш атрибут url)
+- Класс LFAdTileHorizontal_adTileHorizontalContentContainer__Id2o4 отвечает за параметры объявления
+- Класс LFAdTileHorizontalHeader_adTileHorizontalHeaderDescription__4T2WA и LFAdTileHorizontal_adTileHorizontalContentContainer__Id2o4 отвечает за категорию (наш атрибут category)
+- Класс LFSubHeading LFSubHeading_LFSubHeading__bFlVS LFSubHeading_size-14__4qrb6 LFSubHeading_weight-700__ZfGkW в классе LFAdTileHorizontal_adTileHorizontalContentContainer__Id2o4 отвечает за цену (наш атрибут price)
+- Класс LFSubHeading LFSubHeading_LFSubHeading__bFlVS LFSubHeading_size-14__4qrb6 LFSubHeading_weight-700__ZfGkW в классе LFAdTileHorizontalHeader_adTileHorizontalHeaderLinkTitle__wPIzg LFAdTileHorizontalHeader_uniqueProfile__x_fwB отвечает за заголовок (наш атрибут title) 
+- Класс LFAdTileHorizontalHeader_adTileHorizontalHeaderLinkUser__1UDyj отвечает за статус PRO (наш атрибут pro)
+## Классы на странице со списком объявлений - вариант №2
+- LFAdTile_lfAdTileLink__JXQ_j - url и title
+- LFUserAvatar_proLabel__SM0gR - PRO
+## Классы на странице объявления
+### Класс AdDetailAsideInfo_adDetailAsideInfoContainer__zNtzv 
+- adDetailPriceContainer AdDetailPrice_adDetailPriceContainer__ZmxD6 -- цена объявления (включает число -- это атрибут price и 3х-буквенный альфа-3 код калюты -- это атрибут currency)
+- LFUserAvatar_userNameText__hVTqv -- имя продавца
+- show-button - кнопка, которая показывает номер телефона
+- phone-item - номер телефона
+### Класс DetailsPageContentDesktop_detailPageContentContainer__tZ4TZ
+- AdDetailTitle_adDetailTitleContainer___MbF7 - название объявления
+- LFParagraph LFParagraph_LFParagraph__7Blf1 LFParagraph_size-16__SrXOu LFParagraph_weight-400__HS327  - город
+- AdDetailDescription_adDetailDescription__26FAe - текст объявления, может быть в нескольких <span>
+- LFCaption LFCaption_LFCaption__Q4aKz LFCaption_size-12__J5Ipd AdDetailDateInfo_adDetailMetaId__J6d8j - lalafo_id
+
+## навигация по страницам
+<url>/elektronika?page=2
+https://lalafo.kg/bishkek/ads/earbuds-earpods-id-99157020
+
+# Логирование

@@ -1,0 +1,9 @@
+Обрабатываем объявление: https://lalafo.kg/bishkek/ads/napolnye-i-kanalnye-kondicionery-gree-id-68760498
+ERROR: sqlite3.IntegrityError для:
+            INSERT INTO ad (
+                username, user_url, pro, title, category, phones,
+                price, currency, description, city, url, lalafo_id, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             :: ('Rashit Ibragimov', None, False, 'Клавиатура, HyperX, Механическая, Проводное подключение, Размер: 65%', 'Клавиатуры', '+996 554 130 463', 4000.0, 'KGS', None, None, 'https://lalafo.kg/bishkek/ads/klaviatura-hyperx-mehaniceskaa-provodnoe-podklucenie-razmer-65-id-68760498', 'ID 68760498', '2026-03-13T09:04:28.615809')
+Не удалось сохранить объявление: https://lalafo.kg/bishkek/ads/napolnye-i-kanalnye-kondicionery-gree-id-68760498
+пропускаем задержку
